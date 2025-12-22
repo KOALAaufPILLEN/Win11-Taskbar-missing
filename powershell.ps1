@@ -1,77 +1,79 @@
+
 ###############################################################################
-# 🧰 TASKLEISTE & STARTMENÜ FIX – WINDOWS 11
-# Autor: Dom (KOALA)
-# Beschreibung:
-# Repariert Explorer, Taskleiste und StartMenuExperienceHost-Prozess nach
-# Windows-Upgrade oder Shell-Fehlern.
+# 🧰 TASKBAR & START MENU FIX – WINDOWS 11
+# Author: Dom (KOALA)
+# Description:
+# Repairs Explorer, Taskbar, and StartMenuExperienceHost process after
+# Windows upgrades or shell-related issues.
 ###############################################################################
 
-# 🔹 Stoppe den Windows-Explorer-Prozess (beendet die Taskleiste und Desktop)
+# 🔹 Stop the Windows Explorer process (terminates taskbar and desktop)
 Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue
 
-# 🔹 Starte den Windows-Explorer-Prozess neu (stellt Taskleiste & Desktop wieder her)
+# 🔹 Restart the Windows Explorer process (restores taskbar & desktop)
 Start-Process explorer
 
 ###############################################################################
-# 🔹 Registriere die Shell-Komponenten neu (für Taskleiste & Startmenü)
+# 🔹 Re-register shell components (for Taskbar & Start Menu)
 ###############################################################################
 
-# Registriert den Windows ShellExperienceHost (zuständig für Taskleiste, Widgets, Action Center)
+# Re-register Windows ShellExperienceHost (responsible for taskbar, widgets, action center)
 Get-AppxPackage Microsoft.Windows.ShellExperienceHost | Foreach {
     Add-AppxPackage -DisableDevelopmentMode -Register "$($_.InstallLocation)\AppXManifest.xml"
 }
 
-# Registriert den StartMenuExperienceHost (zuständig für Startmenü)
+# Re-register StartMenuExperienceHost (responsible for Start Menu)
 Get-AppxPackage Microsoft.Windows.StartMenuExperienceHost | Foreach {
     Add-AppxPackage -DisableDevelopmentMode -Register "$($_.InstallLocation)\AppXManifest.xml"
 }
 
 ###############################################################################
-# 🔹 Zusätzlicher Schritt: Prozesse sauber stoppen, falls sie hängen
+# 🔹 Additional step: cleanly stop processes if they are hanging
 ###############################################################################
 
-# Stoppt Explorer und Shell-Prozesse, falls sie noch aktiv oder eingefroren sind
+# Stops Explorer and shell processes if they are still active or frozen
 Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue
 Stop-Process -Name StartMenuExperienceHost -Force -ErrorAction SilentlyContinue
 Stop-Process -Name ShellExperienceHost -Force -ErrorAction SilentlyContinue
 
 ###############################################################################
-# 🔹 Erneute Registrierung der Haupt-Shell-Komponenten
+# 🔹 Re-register core shell components again
 ###############################################################################
 
-# Registriert ShellExperienceHost erneut
+# Re-register ShellExperienceHost again
 Get-AppxPackage Microsoft.Windows.ShellExperienceHost | Foreach {
     Add-AppxPackage -DisableDevelopmentMode -Register "$($_.InstallLocation)\AppXManifest.xml"
 }
 
-# Registriert StartMenuExperienceHost erneut
+# Re-register StartMenuExperienceHost again
 Get-AppxPackage Microsoft.Windows.StartMenuExperienceHost | Foreach {
     Add-AppxPackage -DisableDevelopmentMode -Register "$($_.InstallLocation)\AppXManifest.xml"
 }
 
-# Starte Explorer wieder, damit Taskleiste & Startmenü geladen werden
+# Start Explorer again so the taskbar & Start Menu are loaded
 Start-Process explorer
 
 ###############################################################################
-# 🔹 Optional: Alle System-Apps global neu registrieren (größerer Reparaturlauf)
+# 🔹 Optional: Globally re-register all system apps (larger repair run)
 ###############################################################################
 
-# Dieser Befehl registriert ALLE AppX-Pakete (UWP-Apps & Systemkomponenten)
-# Das kann einige Minuten dauern, ist aber der "Deep Repair" Schritt
+# This command re-registers ALL AppX packages (UWP apps & system components)
+# This can take several minutes and acts as the "Deep Repair" step
 Get-AppxPackage -AllUsers | Foreach {
     Add-AppxPackage -DisableDevelopmentMode -Register "$($_.InstallLocation)\AppXManifest.xml" -ErrorAction SilentlyContinue
 }
 
 ###############################################################################
-# 🔹 Letzter Schritt: Cache-Ordner des Startmenüs löschen
+# 🔹 Final step: Delete the Start Menu cache folder
 ###############################################################################
 
-# Löscht den beschädigten Cache-Ordner vom StartMenuExperienceHost
-# Windows erstellt ihn automatisch beim nächsten Login neu
+# Removes the corrupted cache folder of StartMenuExperienceHost
+# Windows will recreate it automatically at the next sign-in
 Remove-Item "$env:LOCALAPPDATA\Packages\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy" -Recurse -Force -ErrorAction SilentlyContinue
 
 ###############################################################################
-# 🔹 Hinweis:
-# Nach diesem Script → PC neu starten oder ab-/anmelden.
-# Danach sollte Taskleiste und Startmenü vollständig funktionieren.
+# 🔹 Note:
+# After running this script → restart the PC or sign out/in.
+# The taskbar and Start Menu should then function properly.
 ###############################################################################
+``
