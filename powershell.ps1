@@ -1,4 +1,3 @@
-
 ###############################################################################
 # 🧰 TASKBAR & START MENU FIX – WINDOWS 11
 # Author: Dom (KOALA)
@@ -76,4 +75,4 @@ Remove-Item "$env:LOCALAPPDATA\Packages\Microsoft.Windows.StartMenuExperienceHos
 # After running this script → restart the PC or sign out/in.
 # The taskbar and Start Menu should then function properly.
 ###############################################################################
-``
+
